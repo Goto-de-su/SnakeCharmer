@@ -21,6 +21,6 @@ classDiagram
         - HeightUpdate(SnakeHeight height) : void
     }
     
-    SnakeController --> SnakePosition : 持っている
-    SnakeHead --> SnakeController : 持っている
+    SnakePosition --> SnakeController : 保持
+    SnakeController --> SnakeHead : 保持
 ```

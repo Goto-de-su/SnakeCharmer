@@ -1,11 +1,17 @@
 ﻿using UniRx;
 using UnityEngine;
+using VContainer.Unity;
 
 /// <summary>
 /// ヘビのModel
 /// </summary>
-public class SnakePosition
+public class Snake : IPostFixedTickable
 {
+    /// <summary>
+    /// 現在の声の大きさ
+    /// </summary>
+    private Voice _voice;
+
     /// <summary>
     /// ツボ底から測った、蛇の高さ
     /// </summary>
@@ -16,21 +22,32 @@ public class SnakePosition
     /// 蛇の高さが変わるスピード
     /// </summary>
     private int _max_speed;
-    
-    public SnakePosition()
+
+    public Snake(Voice voice)
     {
+        this._voice = voice;
+
         _snakeHeight = new ReactiveProperty<SnakeHeight>(new SnakeHeight(0f));
         _max_speed = 5;
+
+    }
+
+    /// <summary>
+    /// 毎フレーム処理
+    /// </summary>
+    public void PostFixedTick()
+    {
+        this.ChangeHeight(_voice.Value);
     }
 
     /// <summary>
     /// 声の大きさによって蛇の高さを変えます
     /// </summary>
     /// <param name="volume"></param>
-    public void ChangeHeight(VoiceVolume volume)
+    private void ChangeHeight(VoiceVolume volume)
     {
         // 声が出ていれば上がり、出ていなければ下がる
-        if(volume.Value != volume._min_volume)
+        if (volume.Value != volume._min_volume)
         {
             this.UpHeight(volume);
         }
@@ -53,6 +70,6 @@ public class SnakePosition
     /// </summary>
     private void DownHeight()
     {
-        _snakeHeight.Value = _snakeHeight.Value.Add(- _max_speed * Time.deltaTime);
+        _snakeHeight.Value = _snakeHeight.Value.Add(-_max_speed * Time.deltaTime);
     }
 }
