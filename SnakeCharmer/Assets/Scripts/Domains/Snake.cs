@@ -18,10 +18,10 @@ namespace Domains{
         /// </summary>
         private int _max_speed;
 
-        public Snake()
+        public Snake(float height, int max_speed)
         {
-            _snakeHeight = new ReactiveProperty<SnakeHeight>(new SnakeHeight(0f));
-            _max_speed = 5;
+            _snakeHeight = new ReactiveProperty<SnakeHeight>(new SnakeHeight(height));
+            _max_speed = max_speed;
 
         }
 
