@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 /// <summary>
 /// キーボード入力
 /// </summary>
-public class KeyBordInputSystem:IDisposable
+public class KeyBordInputSystem:IDisposable, IInput
 {
     /// <summary>
     /// 声の大きさ
@@ -33,10 +33,15 @@ public class KeyBordInputSystem:IDisposable
 
     public KeyBordInputSystem()
     {
-        _volume_Action = new InputAction("volume", type : InputActionType.Value);
-        _volume_Action.AddBinding("<Keyboard>/" + _middle_key, processors : "scale(factor = " + _middle_volume + ")");
-        _volume_Action.AddBinding("<Keyboard>/" + _low_key, processors : "scale(factor = " + _low_volume + ")");
-        _volume_Action.AddBinding("<Keyboard>/" + _hight_key, processors : "scale(factor = " + _hight_volume + ")");
+        this.SetupVolumeInput();
+    }
+
+    public void SetupVolumeInput()
+    {
+        _volume_Action = new InputAction("volume", type: InputActionType.Value);
+        _volume_Action.AddBinding("<Keyboard>/" + _middle_key, processors: "scale(factor = " + _middle_volume + ")");
+        _volume_Action.AddBinding("<Keyboard>/" + _low_key, processors: "scale(factor = " + _low_volume + ")");
+        _volume_Action.AddBinding("<Keyboard>/" + _hight_key, processors: "scale(factor = " + _hight_volume + ")");
 
         // 値が変わったときの処理
         _volume_Action.performed += value => _onPlayingSubject.Value = value.ReadValue<float>();

@@ -17,6 +17,6 @@ public class SnakePresenter : IStartable
 
     public void Start()
     {
-        _model.SnakeHeight.Subscribe(_view.HeightUpdate);
+        _model.SnakeHeight.Select(SnakeHeight => SnakeHeight.Value).Subscribe(_view.HeightUpdate);
     }
 }

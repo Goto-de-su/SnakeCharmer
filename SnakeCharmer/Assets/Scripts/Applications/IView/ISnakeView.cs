@@ -2,5 +2,5 @@
 
 public interface ISnakeView
 {
-    void HeightUpdate(SnakeHeight height);
+    void HeightUpdate(float height);
 }

@@ -1,0 +1,19 @@
+{
+    "name": "LifetimeScopes",
+    "rootNamespace": "",
+    "references": [
+        "GUID:b0214a6008ed146ff8f122a6a9c2f6cc",
+        "GUID:f18c31c21f46e9442bdde48c416d9a18",
+        "GUID:72012a2bc995ff74890f52b7965d11b7",
+        "GUID:5bc9b44208d1a7948a404569aebd2a60"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

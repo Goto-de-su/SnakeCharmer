@@ -1,5 +1,4 @@
 ﻿using System;
-using TMPro;
 
 /// <summary>
 /// 声の大きさを定義する値オブジェクト

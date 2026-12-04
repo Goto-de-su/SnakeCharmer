@@ -5,10 +5,10 @@ using VContainer.Unity;
 /// </summary>
 public class InputPresenter : IStartable
 {
-    private KeyBordInputSystem _input;
+    private IInput _input;
     private Voice _model;
 
-    public InputPresenter(KeyBordInputSystem input, Voice model)
+    public InputPresenter(IInput input, Voice model)
     {
         this._input = input;
         this._model = model;
