@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 /// <summary>
 /// キーボード入力
 /// </summary>
-public class KeyBordInputSystem:IDisposable, IInput
+public class KeyBordInputSystem: IInput, IDisposable
 {
     /// <summary>
     /// 声の大きさ

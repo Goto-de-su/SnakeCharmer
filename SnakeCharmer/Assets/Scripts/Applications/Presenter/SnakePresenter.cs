@@ -1,13 +1,16 @@
-﻿using UniRx;
+﻿using System;
+using UniRx;
 using VContainer.Unity;
 
 /// <summary>
 /// ヘビのPresenter
 /// </summary>
-public class SnakePresenter : IStartable
+public class SnakePresenter : IStartable, IDisposable
 {
     private Snake _model;
     private ISnakeView _view;
+
+    private readonly CompositeDisposable _disposable = new();
 
     public SnakePresenter(Snake model, ISnakeView view)
     {
@@ -17,6 +20,13 @@ public class SnakePresenter : IStartable
 
     public void Start()
     {
-        _model.SnakeHeight.Select(SnakeHeight => SnakeHeight.Value).Subscribe(_view.HeightUpdate);
+        _model.SnakeHeight.Select(snakeHeight => snakeHeight.Value)
+            .Subscribe(_view.HeightUpdate)
+            .AddTo(_disposable);
+    }
+
+    public void Dispose()
+    {
+        _disposable.Dispose();
     }
 }
