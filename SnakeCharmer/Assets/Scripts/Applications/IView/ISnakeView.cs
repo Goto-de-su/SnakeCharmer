@@ -1,6 +1,7 @@
-﻿using UnityEngine;
-
-public interface ISnakeView
+﻿namespace Applications
 {
-    void HeightUpdate(float height);
+    public interface ISnakeView
+    {
+        void HeightUpdate(float height);
+    }
 }

@@ -1,44 +1,44 @@
 ﻿using UniRx;
 using UnityEngine;
-using VContainer.Unity;
-
-/// <summary>
-/// ヘビのModel
-/// </summary>
-public class Snake
-{
-
+namespace Domains{
     /// <summary>
-    /// ツボ底から測った、蛇の高さ
+    /// ヘビのModel
     /// </summary>
-    private ReactiveProperty<SnakeHeight> _snakeHeight;
-    public IReadOnlyReactiveProperty<SnakeHeight> SnakeHeight => _snakeHeight;
-
-    /// <summary>
-    /// 蛇の高さが変わるスピード
-    /// </summary>
-    private int _max_speed;
-
-    public Snake()
+    public class Snake
     {
-        _snakeHeight = new ReactiveProperty<SnakeHeight>(new SnakeHeight(0f));
-        _max_speed = 5;
 
-    }
+        /// <summary>
+        /// ツボ底から測った、蛇の高さ
+        /// </summary>
+        private ReactiveProperty<SnakeHeight> _snakeHeight;
+        public IReadOnlyReactiveProperty<SnakeHeight> SnakeHeight => _snakeHeight;
 
-    /// <summary>
-    /// 蛇の高さを上げます
-    /// </summary>
-    public void UpHeight(VoiceVolume volume)
-    {
-        _snakeHeight.Value = _snakeHeight.Value.Add(_max_speed * volume.Value * Time.deltaTime);
-    }
+        /// <summary>
+        /// 蛇の高さが変わるスピード
+        /// </summary>
+        private int _max_speed;
 
-    /// <summary>
-    /// 蛇の高さを下げます
-    /// </summary>
-    public void DownHeight()
-    {
-        _snakeHeight.Value = _snakeHeight.Value.Add(-_max_speed * Time.deltaTime);
+        public Snake()
+        {
+            _snakeHeight = new ReactiveProperty<SnakeHeight>(new SnakeHeight(0f));
+            _max_speed = 5;
+
+        }
+
+        /// <summary>
+        /// 蛇の高さを上げます
+        /// </summary>
+        public void UpHeight(VoiceVolume volume)
+        {
+            _snakeHeight.Value = _snakeHeight.Value.Add(_max_speed * volume.Value * Time.deltaTime);
+        }
+
+        /// <summary>
+        /// 蛇の高さを下げます
+        /// </summary>
+        public void DownHeight()
+        {
+            _snakeHeight.Value = _snakeHeight.Value.Add(-_max_speed * Time.deltaTime);
+        }
     }
 }

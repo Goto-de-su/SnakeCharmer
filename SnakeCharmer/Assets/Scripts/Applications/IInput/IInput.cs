@@ -1,9 +1,10 @@
 ﻿using UniRx;
-using UnityEngine;
 
-public interface IInput
-{
-    public IReadOnlyReactiveProperty<float> OnPlayingObservable { get; }
+namespace Applications{
+    public interface IInput
+    {
+        public IReadOnlyReactiveProperty<float> OnPlayingObservable { get; }
 
-    void SetupVolumeInput();
+        void SetupVolumeInput();
+    }
 }

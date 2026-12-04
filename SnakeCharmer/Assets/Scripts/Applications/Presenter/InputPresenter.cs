@@ -1,32 +1,37 @@
 ﻿using System;
 using UniRx;
 using VContainer.Unity;
-/// <summary>
-/// 入力と入力を保持するクラスを繋ぐPresenter
-/// </summary>
-public class InputPresenter : IStartable, IDisposable
+using Domains;
+
+namespace Applications
 {
-    private IInput _input;
-    private Voice _model;
-
-    private readonly CompositeDisposable _disposable = new();
-
-    public InputPresenter(IInput input, Voice model)
+    /// <summary>
+    /// 入力と入力を保持するクラスを繋ぐPresenter
+    /// </summary>
+    public class InputPresenter : IStartable, IDisposable
     {
-        this._input = input;
-        this._model = model;
-    }
+        private IInput _input;
+        private Voice _model;
 
-    public void Start()
-    {
-        _input.OnPlayingObservable.Subscribe(value =>
+        private readonly CompositeDisposable _disposable = new();
+
+        public InputPresenter(IInput input, Voice model)
         {
-            _model.Value = new VoiceVolume(value);
-        }).AddTo(_disposable);
-    }
+            this._input = input;
+            this._model = model;
+        }
 
-    public void Dispose()
-    {
-        _disposable.Dispose();
+        public void Start()
+        {
+            _input.OnPlayingObservable.Subscribe(value =>
+            {
+                _model.Value = new VoiceVolume(value);
+            }).AddTo(_disposable);
+        }
+
+        public void Dispose()
+        {
+            _disposable.Dispose();
+        }
     }
 }

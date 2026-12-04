@@ -1,45 +1,50 @@
-﻿using UnityEngine;
-using VContainer.Unity;
-/// <summary>
-/// 息を吹いてヘビを動かすUseCaseクラス
-/// </summary>
-public class PlayUseCase : IPostFixedTickable
+﻿using VContainer.Unity;
+using Domains;
+
+namespace Applications
 {
-    private Snake _model;
-    
     /// <summary>
-    /// 現在の声の大きさ
+    /// 息を吹いてヘビを動かすUseCaseクラス
     /// </summary>
-    private Voice _voice;
-
-    public PlayUseCase(Snake model, Voice voice)
+    public class PlayUseCase : IPostFixedTickable
     {
-        this._model = model;
-        this._voice = voice;
-    }
+        private Snake _model;
 
-    /// <summary>
-    /// UniRxで呼ばれるUpdate処理
-    /// </summary>
-    public void PostFixedTick()
-    {
-        ChangeHeight(_voice.Value);
-    }
+        /// <summary>
+        /// 現在の声の大きさ
+        /// </summary>
+        private Voice _voice;
 
-    /// <summary>
-    /// 声の大きさによって蛇の高さを変えます
-    /// </summary>
-    /// <param name="volume"></param>
-    public void ChangeHeight(VoiceVolume volume)
-    {
-        // 声が出ていれば上がり、出ていなければ下がる
-        if (volume.Value != volume._min_volume)
+        public PlayUseCase(Snake model, Voice voice)
         {
-            _model.UpHeight(volume);
+            this._model = model;
+            this._voice = voice;
         }
-        else
+
+        /// <summary>
+        /// UniRxで呼ばれるUpdate処理
+        /// </summary>
+        public void PostFixedTick()
         {
-            _model.DownHeight();
+            ChangeHeight(_voice.Value);
+        }
+
+        /// <summary>
+        /// 声の大きさによって蛇の高さを変えます
+        /// </summary>
+        /// <param name="volume"></param>
+        public void ChangeHeight(VoiceVolume volume)
+        {
+            // 声が出ていれば上がり、出ていなければ下がる
+            if (volume.Value != volume._min_volume)
+            {
+                _model.UpHeight(volume);
+            }
+            else
+            {
+                _model.DownHeight();
+            }
         }
     }
+
 }

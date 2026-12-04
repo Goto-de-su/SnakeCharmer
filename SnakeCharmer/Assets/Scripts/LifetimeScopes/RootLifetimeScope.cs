@@ -1,7 +1,9 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 using VContainer;
 using VContainer.Unity;
+using Domains;
+using Applications;
+using Presentations;
 
 public class RootLifetimeScope : LifetimeScope
 {
