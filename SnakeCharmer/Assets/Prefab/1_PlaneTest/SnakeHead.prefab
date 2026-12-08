@@ -3,8 +3,8 @@
 --- !u!1 &721870891726238396
 GameObject:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 7795827120287312210, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-  m_PrefabInstance: {fileID: 3431724311909047506}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2178402797835722788}
   - component: {fileID: 2731066037758242084}
   - component: {fileID: 2964530094869418858}
-  - component: {fileID: 295336075817272955}
+  - component: {fileID: 293773825518430951}
   m_Layer: 0
   m_Name: SnakeHead
   m_TagString: Untagged
@@ -23,8 +23,8 @@ GameObject:
 --- !u!4 &2249153962179524751
 Transform:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 8719627669945377633, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-  m_PrefabInstance: {fileID: 3431724311909047506}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 721870891726238396}
   serializedVersion: 2
@@ -38,16 +38,16 @@ Transform:
 --- !u!33 &2178402797835722788
 MeshFilter:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 8651401122812705738, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-  m_PrefabInstance: {fileID: 3431724311909047506}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 721870891726238396}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!23 &2731066037758242084
 MeshRenderer:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 4887105576828090058, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-  m_PrefabInstance: {fileID: 3431724311909047506}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 721870891726238396}
   m_Enabled: 1
@@ -95,8 +95,8 @@ MeshRenderer:
 --- !u!135 &2964530094869418858
 SphereCollider:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 5697316159409883268, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-  m_PrefabInstance: {fileID: 3431724311909047506}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 721870891726238396}
   m_Material: {fileID: 0}
@@ -113,72 +113,15 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &295336075817272955
+--- !u!114 &293773825518430951
 MonoBehaviour:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 7074574673256635797, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-  m_PrefabInstance: {fileID: 3431724311909047506}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 721870891726238396}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0026eee849c82354aab82e87bc12e0ec, type: 3}
+  m_Script: {fileID: 11500000, guid: b5b108c0021b70a40a88cd89fd274f4a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SnakeView
---- !u!1001 &3431724311909047506
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 7795827120287312210, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-      propertyPath: m_Name
-      value: SnakeHead
-      objectReference: {fileID: 0}
-    - target: {fileID: 8719627669945377633, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8719627669945377633, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -4.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8719627669945377633, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8719627669945377633, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8719627669945377633, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8719627669945377633, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8719627669945377633, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8719627669945377633, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8719627669945377633, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8719627669945377633, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 1f2643339d8a53642a59b2c8eb7167a4, type: 3}
+  m_EditorClassIdentifier: Presentations::Presentations.Prototype.SnakeView_Prototype

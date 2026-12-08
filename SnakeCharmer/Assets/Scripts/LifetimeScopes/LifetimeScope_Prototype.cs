@@ -4,19 +4,17 @@ using VContainer.Unity;
 using Domains;
 using Applications;
 using Presentations;
-using UnityEngine.Networking;
+using Presentations.Prototype;
 
 namespace LifetimeScopes
 {
-    public class RootLifetimeScope : LifetimeScope
+    public class LifetimeScope_Prototype : LifetimeScope
     {
         [Header("ヘビの初期値データ")]
         [SerializeField] private SnakeInitValue _snakeInitValue;
         [SerializeField] private SnakeHeightRangeValue _snakeHeightRangeValue;
         [Header("ViewのPrefabリスト")]
-        [SerializeField] private ViewPrefabData _prefabData;
-        [Header("Viewを持つPrefab")]
-        [SerializeField] private SnakeView _snakeView;
+        [SerializeField] private ViewPrefabData_Prototype _prefabData;
         protected override void Configure(IContainerBuilder builder)
         {
             builder.Register<Voice>(Lifetime.Scoped);

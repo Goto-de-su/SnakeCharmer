@@ -1,12 +1,11 @@
 ﻿using UnityEngine;
 using Applications;
-
-namespace Presentations
+namespace Presentations.Prototype
 {
     /// <summary>
     /// ヘビのView
     /// </summary>
-    public class SnakeView : MonoBehaviour, ISnakeView
+    public class SnakeView_Prototype : MonoBehaviour, ISnakeView
     {
         /// <summary>
         /// アタッチされているオブジェクトの初期位置

@@ -297,17 +297,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 326657466}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 820ea33e6f4cd854ebdc51383f4d2c94, type: 3}
+  m_Script: {fileID: 11500000, guid: 7c7056b10c3cd4b4f9aa27c8a5139e99, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RootLifetimeScope
+  m_EditorClassIdentifier: LifetimeScopes::LifetimeScopes.LifetimeScope_Prototype
   parentReference:
     TypeName: 
   autoRun: 1
   autoInjectGameObjects: []
   _snakeInitValue: {fileID: 11400000, guid: 4c1906e97bc05244d91681586b7c2011, type: 2}
   _snakeHeightRangeValue: {fileID: 11400000, guid: 896e22ce58f070044b7aea256a445846, type: 2}
-  _prefabData: {fileID: 11400000, guid: d5c3930079ab2fa42b6ea5a8e5a24966, type: 2}
-  _snakeView: {fileID: 295336075817272955, guid: 8882fca4db669c34692c4b0df25ef741, type: 3}
+  _prefabData: {fileID: 11400000, guid: 9fae5c30b2de63b46a11f64588788d05, type: 2}
 --- !u!1 &1577322779
 GameObject:
   m_ObjectHideFlags: 0
