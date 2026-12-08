@@ -139,3 +139,6 @@ crashlytics-build.properties
 
 # private information
 /[Aa]ssets/memo/
+
+# CodeCoverage
+/CodeCoverage/

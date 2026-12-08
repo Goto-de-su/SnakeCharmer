@@ -18,8 +18,9 @@ namespace Domains
         public VoiceVolume(float value)
         {
             // 初期値
-            _min_volume = 0f;
             _max_volume = 1f;
+            _min_volume = 0f;
+            
 
             // バリデーション
             this._value = Math.Clamp(value, _min_volume, _max_volume);

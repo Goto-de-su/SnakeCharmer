@@ -1,12 +1,12 @@
 ﻿using UniRx;
-using UnityEngine;
 namespace Domains{
     /// <summary>
     /// ヘビのModel
     /// </summary>
     public class Snake
     {
-
+        private SnakeHeightFactory _snakeHeightFactory;
+        private ITimeProvider _timeProvider;
         /// <summary>
         /// ツボ底から測った、蛇の高さ
         /// </summary>
@@ -18,9 +18,11 @@ namespace Domains{
         /// </summary>
         private int _max_speed;
 
-        public Snake(float height, int max_speed)
+        public Snake(SnakeHeightFactory snakeHeightFactory, ITimeProvider timeProvider, float height, int max_speed)
         {
-            _snakeHeight = new ReactiveProperty<SnakeHeight>(new SnakeHeight(height));
+            _snakeHeightFactory = snakeHeightFactory;
+            _timeProvider = timeProvider;
+            _snakeHeight = new ReactiveProperty<SnakeHeight>(_snakeHeightFactory.Create(height));
             _max_speed = max_speed;
 
         }
@@ -30,7 +32,7 @@ namespace Domains{
         /// </summary>
         public void UpHeight(VoiceVolume volume)
         {
-            _snakeHeight.Value = _snakeHeight.Value.Add(_max_speed * volume.Value * Time.deltaTime);
+            _snakeHeight.Value = _snakeHeight.Value.Add(_max_speed * volume.Value * _timeProvider.DeltaTime);
         }
 
         /// <summary>
@@ -38,7 +40,7 @@ namespace Domains{
         /// </summary>
         public void DownHeight()
         {
-            _snakeHeight.Value = _snakeHeight.Value.Add(-_max_speed * Time.deltaTime);
+            _snakeHeight.Value = _snakeHeight.Value.Add(-_max_speed * _timeProvider.DeltaTime);
         }
     }
 }

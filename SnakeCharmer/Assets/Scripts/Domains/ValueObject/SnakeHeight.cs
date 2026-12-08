@@ -15,11 +15,11 @@ namespace Domains
         private readonly float _max_value;
         private readonly float _min_value;
 
-        public SnakeHeight(float value)
+        public SnakeHeight(float max_value, float min_value, float value)
         {
             // 初期値の代入
-            _min_value = 0f;
-            _max_value = 100f;
+            _max_value = max_value;
+            _min_value = min_value;
 
             // バリデーション
             this._value = Math.Clamp(value, _min_value, _max_value);
@@ -32,7 +32,7 @@ namespace Domains
         /// <returns></returns>
         public SnakeHeight Add(float value)
         {
-            return new SnakeHeight(this._value + value);
+            return new SnakeHeight(_max_value, _min_value, this._value + value);
         }
     }
 

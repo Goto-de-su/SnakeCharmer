@@ -304,6 +304,8 @@ MonoBehaviour:
     TypeName: 
   autoRun: 1
   autoInjectGameObjects: []
+  _snakeInitValue: {fileID: 11400000, guid: 4c1906e97bc05244d91681586b7c2011, type: 2}
+  _snakeHeightRangeValue: {fileID: 11400000, guid: 896e22ce58f070044b7aea256a445846, type: 2}
   _prefabData: {fileID: 11400000, guid: d5c3930079ab2fa42b6ea5a8e5a24966, type: 2}
   _snakeView: {fileID: 295336075817272955, guid: 8882fca4db669c34692c4b0df25ef741, type: 3}
 --- !u!1 &1577322779
